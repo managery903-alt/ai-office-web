@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 비서실</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="config.js"></script>
+</head>
+<body>
+<div id="login-screen" class="screen">
+  <h1>AI 비서실</h1>
+  <p>Google 계정으로 로그인해줘.</p>
+  <div id="google-btn"></div>
+  <p id="login-error" class="error"></p>
+</div>
+
+<div id="app-screen" class="screen hidden">
+  <header>
+    <h1>AI 비서실</h1>
+    <button id="logout-btn" type="button">로그아웃</button>
+  </header>
+  <nav class="tabs">
+    <button id="tab-office" class="tab active" type="button">비서실 지시</button>
+    <button id="tab-room" class="tab" type="button">에이전트 채팅방</button>
+  </nav>
+
+  <section id="panel-office">
+    <div id="office-messages" class="messages"></div>
+    <div class="composer">
+      <div class="row">
+        <label>대상
+          <select id="target-select">
+            <option value="muse">뮤즈</option>
+            <option value="pickle">피클</option>
+          </select>
+        </label>
+        <div class="toggle">
+          <button id="mode-single" class="pill active" type="button">💬 1회 질문</button>
+          <button id="mode-meeting" class="pill" type="button">🤝 자동 회의</button>
+        </div>
+      </div>
+      <div id="turns-row" class="row hidden">
+        <button class="pill turn-pill" data-turns="4" type="button">4턴</button>
+        <button class="pill turn-pill" data-turns="6" type="button">6턴</button>
+        <button class="pill turn-pill" data-turns="8" type="button">8턴</button>
+      </div>
+      <div class="row">
+        <input id="message-input" type="text" placeholder="지시를 입력해줘">
+        <button id="send-btn" type="button">보내기</button>
+      </div>
+      <p id="status-line" class="status"></p>
+    </div>
+  </section>
+
+  <section id="panel-room" class="hidden">
+    <div id="room-messages" class="messages"></div>
+  </section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
